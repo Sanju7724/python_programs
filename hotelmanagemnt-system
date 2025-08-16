@@ -1,0 +1,58 @@
+class Hotel:
+    sortParam = 'name'
+
+    def _init_(self, name, rooms, location, rating, price):
+        self.name, self.roomAvl, self.location, self.rating, self.pricePr = name, rooms, location, rating, price
+
+    def _lt_(self, other):
+        return getattr(self, Hotel.sortParam) < getattr(other, Hotel.sortParam)
+
+    def _repr_(self):
+        return f"{self.name} | Rooms:{self.roomAvl} | {self.location} | Rating:{self.rating} | Price:{self.pricePr}"
+
+
+class User:
+    def _init_(self, uname, uid, cost):
+        self.uname, self.uId, self.cost = uname, uid, cost
+
+    def _repr_(self):
+        return f"{self.uname} | ID:{self.uId} | Booking:{self.cost}"
+
+
+def HotelManagement(userName, userId, hotelName, bookingCost, rooms, locations, ratings, prices):
+    hotels = [Hotel(hotelName[i], rooms[i], locations[i], ratings[i], prices[i]) for i in range(3)]
+    users = [User(userName[i], userId[i], bookingCost[i]) for i in range(3)]
+
+    print("\nAll Hotels:")
+    print(*hotels, sep="\n")
+
+    Hotel.sortParam = 'name'; hotels.sort()
+    print("\nSorted by Name:"); print(*hotels, sep="\n")
+
+    Hotel.sortParam = 'rating'; hotels.sort()
+    print("\nSorted by Rating:"); print(*hotels, sep="\n")
+
+    print("\nHotels in Bangalore:")
+    print(*[h for h in hotels if h.location == "Bangalore"], sep="\n")
+
+    Hotel.sortParam = 'roomAvl'; hotels.sort()
+    print("\nSorted by Room Availability:"); print(*hotels, sep="\n")
+
+    print("\nUsers and Bookings:")
+    for i in range(3):
+        print(users[i], "-> Hotel:", hotels[i].name)
+
+
+# Driver
+if _name_ == "_main_":
+    userName = ["U1", "U2", "U3"]
+    userId = [2, 3, 4]
+    hotelName = ["H1", "H2", "H3"]
+    bookingCost = [1000, 1200, 1100]
+    rooms = [4, 5, 6]
+    locations = ["Bangalore", "Bangalore", "Mumbai"]
+    ratings = [5, 5, 3]
+    prices = [100, 200, 100]
+  
+
+    HotelManagement(userName, userId, hotelName, bookingCost, rooms, locations, ratings, prices)
